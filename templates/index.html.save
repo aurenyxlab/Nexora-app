@@ -1,0 +1,344 @@
+cd ~/ONYX-SOCIAL
+nano templates/index.html
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08090e;color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#10121b;border-bottom:1px solid #282335;
+ padding:15px;display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:10;
+
+.logo{font-size:24px;font-weight:bold;color:#a970ff;letter-spacing:2px}
+.search{
+ background:#20212d;border:0;border-radius:20px;
+ padding:11px;color:white;width:40%;max-width:300px;
+}
+.profile{background:#272037;padding:10px;border-radius:50%}
+.layout{display:grid;grid-template-columns:220px 1fr 230px;gap:15px;padding:15px;max-width:1300px;margin:auto}
+.side,.right,.post,.composer,.panel{
+ background:#11131c;border:1px solid #292537;
+ border-radius:14px;padding:15px;
+}
+.side{height:max-content;position:sticky;top:80px}
+.menu{
+ display:block;padding:13px;margin:5px 0;
+ color:#ddd;text-decoration:none;border-radius:9px;
+ cursor:pointer;
+}
+.menu:hover,.menu.active{background:#302044;color:#bd8cff}
+main{min-width:0}
+.composer{margin-bottom:15px}
+textarea{
+ width:100%;background:#20212d;color:white;
+ border:0;border-radius:10px;padding:12px;
+ resize:vertical;min-height:65px;
+}
+button{
+ background:#9955ee;color:white;border:0;
+ padding:10px 17px;border-radius:9px;
+ cursor:pointer;margin-top:10px;
+}
+button:hover{background:#7737ca}
+.post{margin-bottom:15px}
+.posthead{display:flex;gap:10px;align-items:center}
+.avatar{
+ width:40px;height:40px;border-radius:50%;
+ background:linear-gradient(135deg,#6e31a9,#bd8cff);
+ display:grid;place-items:center;font-weight:bold;
+}
+.post p{line-height:1.8}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #292537;padding-top:12px}
+.actions span{cursor:pointer;color:#b99bdc}
+.storyrow{display:flex;gap:10px;overflow-x:auto;margin-bottom:15px}
+.story{
+ min-width:75px;height:110px;border-radius:12px;
+ background:linear-gradient(160deg,#41245f,#11131c);
+ display:flex;align-items:end;justify-content:center;padding:8px;
+}
+.panel{margin-bottom:15px}
+.panel h3{color:#b98aff}
+.section{display:none}
+.section.active{display:block}
+.reel{
+ height:280px;border-radius:14px;
+ background:linear-gradient(145deg,#29163d,#090a10);
+ display:grid;place-items:center;margin:12px 0;
+ font-size:24px;color:#c39aff;
+}
+.product{
+ background:#1b1b29;border-radius:12px;padding:15px;margin:10px 0;
+}
+footer{text-align:center;color:#777;padding:25px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .side{position:static;display:flex;overflow-x:auto;gap:5px}
+ .menu{white-space:nowrap}
+ .right{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ONYX</div>
+ <input class="search" placeholder="ابحث في ONYX...">
+ <div class="profile">O</div>
+</header>
+
+<div class="layout">
+
+<aside class="side">
+ <a class="menu active" onclick="show('home',this)">🏠 الرئيسية</a>
+ <a class="menu" onclick="show('reels',this)">🎬 Reels</a>
+ <a class="menu" onclick="show('groups',this)">👥 المجموعات</a>
+ <a class="menu" onclick="show('market',this)">🛒 المتجر</a>
+ <a class="menu" onclick="show('messages',this)">💬 الرسائل</a>
+ <a class="menu" onclick="show('profile',this)">👤 ملفي الشخصي</a>
+ <a class="menu" onclick="show('security',this)">🛡️ الأمان والتشفير</a>
+</aside>
+
+<main>
+
+<section id="home" class="section active">
+ <div class="storyrow">
+  <div class="story">قصتي</div>
+  <div class="story">صديق 1</div>
+  <div class="story">صديق 2</div>
+  <div class="story">صديق 3</div>
+ </div>
+
+ <div class="composer">
+  <h3>ماذا يدور في ذهنك؟</h3>
+  <textarea id="postText" placeholder="شارك أفكارك مع ONYX..."></textarea>
+  <button onclick="publish()">نشر المنشور +</button>
+ </div>
+
+ <div id="posts">
+  <article class="post">
+   <div class="posthead">
+    <div class="avatar">O</div>
+    <b>ONYX COMMUNITY</b>
+   </div>
+   <p>مرحباً بك في عالم ONYX SOCIAL. هنا تبدأ تجربتك الاجتماعية الجديدة.</p>
+   <div class="actions">
+    <span onclick="like(this)">♡ إعجاب</span>
+    <span>💬 تعليق</span>
+    <span>↗ مشاركة</span>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="reels" class="section">
+ <h2>🎬 ONYX REELS</h2>
+ <p>اكتشف الفيديوهات القصيرة.</p>
+ <div class="reel">▶ REELS</div>
+ <button>إضافة فيديو</button>
+</section>
+
+<section id="groups" class="section">
+ <h2>👥 المجموعات</h2>
+ <div class="panel">
+  <h3>مجتمع ONYX</h3>
+  <p>مجتمع يجمع المستخدمين والمبدعين.</p>
+  <button>انضمام</button>
+ </div>
+ <button>+ إنشاء مجموعة</button>
+</section>
+
+<section id="market" class="section">
+ <h2>🛒 ONYX MARKET</h2>
+ <div class="product">
+  <h3>المنتجات الرقمية</h3>
+  <p>اكتشف المنتجات المعروضة للبيع.</p>
+  <button>استكشاف</button>
+ </div>
+ <button>+ إضافة منتج</button>
+</section>
+
+<section id="messages" class="section">
+ <h2>💬 الرسائل الخاصة</h2>
+ <div class="panel">
+  <h3>ONYX PRIVATE CHAT</h3>
+  <p>مساحة المحادثات الخاصة.</p>
+  <p>🔒 التشفير الحقيقي من طرف إلى طرف سيضاف في مرحلة بناء نظام الرسائل.</p>
+ </div>
+ <button>بدء محادثة</button>
+</section>
+
+<section id="profile" class="section">
+ <h2>👤 ملفي الشخصي</h2>
+ <div class="panel">
+  <div class="avatar">O</div>
+  <h3>مستخدم ONYX</h3>
+  <p>مرحباً بك في ملفك الشخصي.</p>
+  <button>تعديل الملف الشخصي</button>
+ </div>
+</section>
+
+<section id="security" class="section">
+ <h2>🛡️ ONYX SECURITY</h2>
+ <div class="panel">
+  <h3>الخصوصية والحماية</h3>
+  <p>🔒 إعدادات أمان الحساب</p>
+  <p>🔐 إعدادات تشفير المحادثات</p>
+  <p>🌐 إعدادات الاتصال والشبكة</p>
+  <p>🗝️ إدارة الجلسات</p>
+  <p>هذه واجهة إعدادات فقط؛ لم يتم تفعيل هذه الأنظمة بعد.</p>
+ </div>
+</section>
+
+</main>
+
+<aside class="right">
+ <div class="panel">
+  <h3>ONYX NEWS</h3>
+  <p>أهلاً بك في منصتك الاجتماعية.</p>
+ </div>
+ <div class="panel">
+  <h3>الأمان</h3>
+  <p>حافظ على خصوصية حسابك.</p>
+ </div>
+ <div class="panel">
+  <h3>المجتمع</h3>
+  <p>تواصل واكتشف أشخاصاً جدد.</p>
+ </div>
+</aside>
+
+</div>
+
+<footer>ONYX SOCIAL © 2026</footer>
+
+<script>
+function show(id,element){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.menu').forEach(m=>m.classList.remove('active'));
+ element.classList.add('active');
+}
+
+function publish(){
+ const input=document.getElementById('postText');
+ const value=input.value.trim();
+ if(!value)return;
+ const post=document.createElement('article');
+ post.className='post';
+ const heading=document.createElement('b');
+ heading.textContent='مستخدم ONYX';
+ const paragraph=document.createElement('p');
+ paragraph.textContent=value;
+ const head=document.createElement('div');
+ head.className='posthead';
+ const avatar=document.createElement('div');
+ avatar.className='avatar';
+ avatar.textContent='O';
+ head.append(avatar,heading);
+ const actions=document.createElement('div');
+ actions.className='actions';
+ actions.innerHTML='<span onclick="like(this)">♡ إعجاب</span><span>💬 تعليق</span><span>↗ مشاركة</span>';
+ post.append(head,paragraph,actions);
+ document.getElementById('posts').prepend(post);
+ input.value='';
+}
+
+function like(element){
+ element.textContent=element.textContent.includes('إعجاب')?'♥ أعجبني':'♡ إعجاب';
+}
+</script>
+
+</body>
+</html>
+
+
+<!-- ONYX INTERACTIVE SYSTEM -->
+
+<style>
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000c;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal-box{
+ background:#151522;
+ border:1px solid #9655e8;
+ border-radius:15px;
+ padding:22px;
+ width:100%;
+ max-width:400px;
+}
+.modal-box input,.modal-box textarea{
+ width:100%;
+ margin:8px 0;
+ padding:12px;
+ background:#252536;
+ border:1px solid #444;
+ color:white;
+ border-radius:8px;
+}
+.close{float:left;cursor:pointer;color:#ff7777}
+</style>
+
+<div id="modal" class="modal">
+ <div class="modal-box">
+  <span class="close" onclick="closeModal()">✖</span>
+  <h3 id="modalTitle">ONYX</h3>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+function openModal(title,content){
+ document.getElementById('modalTitle').textContent=title;
+ const area=document.getElementById('modalContent');
+ area.replaceChildren();
+
+ if(content==='chat'){
+  const user=document.createElement('input');
+  user.placeholder='اسم المستخدم';
+  const msg=document.createElement('textarea');
+  msg.placeholder='اكتب رسالتك';
+  const send=document.createElement('button');
+  send.textContent='إرسال تجريبي';
+  send.onclick=()=>alert('هذه واجهة تجريبية. لم يتم إرسال رسالة إلى مستخدم بعد.');
+  area.append(user,msg,send);
+ }
+ else if(content==='video'){
+  const file=document.createElement('input');
+  file.type='file';
+  file.accept='video/*';
+  const note=document.createElement('p');
+  note.textContent='اختر فيديو لمعاينته محلياً.';
+  const preview=document.createElement('video');
+  preview.controls=true;
+  preview.style.width='100%';
+  file.onchange=()=>{
+   if(file.files[0]){
+    preview.src=URL.createObjectURL(file.files[0]);
+   }
+  };
+  area.append(note,file,preview);
+ }
+ else if(content==='group'){
+  const name=document.createElement('input');
+  name.placeholder='اسم المجموعة';
+  const desc=document.createElement('textarea');
+  desc.placeholder='وصف المجموعة';
+  const create=document.createElement('button');
+  create.textContent='إنشاء تجريبي';
+  create.onclick=()=>{
+   if(!name.value.trim())return alert('اكتب اسم المجموعة');
+   const item=document.createElement('div');
+   item.className='panel';
+   const heading=document.createElement('h3');
+   heading.textContent=name.value;
+   const paragraph=document.createElem

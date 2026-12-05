@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONYX SOCIAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b13;color:#e9f5ff;font-family:Arial}
+header{height:65px;border-bottom:1px solid #173c4c;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:25px;color:#19dfff;font-weight:bold;letter-spacing:4px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+a{color:#9bb6c8;text-decoration:none}
+a:hover{color:#19dfff}
+.layout{display:grid;grid-template-columns:210px 1fr 230px;gap:18px;padding:20px;max-width:1400px;margin:auto}
+.panel{background:#101722;border:1px solid #174052;border-radius:12px;padding:16px}
+h3{color:#19dfff}
+.item{display:block;padding:13px;margin:5px 0;border-radius:8px;background:#151f2c}
+.item:hover{background:#173a49}
+.feed{min-height:500px}
+.story{display:inline-block;padding:22px 13px;margin:5px;background:#172d3d;border:1px solid #13d9ed;border-radius:12px}
+.post{margin-top:18px;padding:18px;background:#131d29;border:1px solid #1c5261;border-radius:12px}
+button{background:#087f9b;color:white;border:0;border-radius:7px;padding:11px;cursor:pointer}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.right{display:none}nav{gap:10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ONYX</div>
+<nav>
+<a href="/">HOME</a>
+<a href="/reels">REELS</a>
+<a href="/groups">GROUPS</a>
+<a href="/marketplace">MARKETPLACE</a>
+<a href="/messages">MESSAGES</a>
+<a href="/profile">PROFILE</a>
+</nav>
+</header>
+<div class="layout">
+<aside class="panel">
+<h3>ONYX MENU</h3>
+<a class="item" href="/">⌂ Home</a>
+<a class="item" href="/reels">▶ Reels</a>
+<a class="item" href="/groups">♧ Groups</a>
+<a class="item" href="/marketplace">▣ Marketplace</a>
+<a class="item" href="/messages">✉ Messages</a>
+<a class="item" href="/profile">◉ Profile</a>
+</aside>
+<main class="panel feed">
+<h3>STORIES</h3>
+<div class="story">＋ Add story</div>
+<div class="story">ONYX User</div>
+<div class="story">Friends</div>
+<div class="post">
+<h3>CREATE POST</h3>
+<form action="/post" method="post">
+<input name="content" placeholder="What's happening?" style="width:100%;padding:13px;background:#080e18;color:white;border:1px solid #235064;border-radius:8px">
+<br><br><button>Publish</button>
+</form>
+</div>
+<div class="post">
+<h3>YOUR FEED</h3>
+<p>Welcome to ONYX SOCIAL.</p>
+<p>Your social world starts here.</p>
+</div>
+</main>
+<aside class="panel right">
+<h3>CONTACTS</h3>
+<p>Online friends</p>
+<hr>
+<h3>GROUPS</h3>
+<p>Your communities</p>
+</aside>
+</div>
+</body>
+</html>
